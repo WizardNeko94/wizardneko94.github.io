@@ -1,2 +1,7 @@
-# wizardneko94.github.io
-Página oficial do navegador Sigil: apresentação e links de download. O código-fonte do aplicativo é privado e fica em outro repositório.
+# Sigil — página oficial
+
+Site público do navegador Sigil e links para os downloads oficiais.
+Esta árvore contém somente a página de apresentação e seus assets.
+O código-fonte do navegador permanece em repositório privado.
+
+Página: https://wizardneko94.github.io/
