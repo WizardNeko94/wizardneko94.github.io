@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e0b">
+  <title>Teste de memória RAM do Sigil 0.8.11 no Windows | Projeto Sigil</title>
+  <meta name="description" content="Compare o consumo de RAM do Sigil, Chrome, Edge e Firefox com 4 e 20 abas. Consulte as versões, os critérios e os resultados das três rodadas no Windows 11.">
+  <link rel="canonical" href="https://wizardneko94.github.io/testes/memoria-0.8.11/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/sigil-icon.png" type="image/png">
+  <style>
+    :root { color-scheme: dark; --bg: #080e0b; --panel: #101a15; --line: #314237; --ink: #f0f5f1; --muted: #bdcbc0; --accent: #a4e775; font: 100%/1.58 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    header { border-bottom: 1px solid var(--line); }
+    header > div, main { max-width: 60rem; margin: auto; padding-inline: clamp(1rem, 4vw, 3.5rem); }
+    header > div { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 1rem; }
+    .brand { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink); font-size: 1.4rem; font-weight: 750; text-decoration: none; }
+    .brand img { width: 2.2rem; height: 2.2rem; }
+    .brand b { color: var(--accent); }
+    a { color: var(--accent); text-underline-offset: .21em; }
+    a:focus-visible, summary:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    main { padding-block: clamp(2rem, 6vw, 5rem); }
+    h1, h2 { line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.65rem); margin: .4rem 0 1rem; }
+    h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); margin: 0 0 1rem; }
+    p { max-width: 76ch; }
+    .meta { color: var(--muted); margin: 0; }
+    .intro { font-size: 1.12rem; }
+    section { margin-top: 2.7rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: .97rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: .62rem .9rem; text-align: right; vertical-align: middle; }
+    th:first-child { text-align: left; }
+    th small, td small { display: block; color: var(--muted); font-size: .82em; font-weight: 400; }
+    thead { color: var(--muted); background: #16231b; }
+    tbody tr { border-top: 1px solid var(--line); }
+    .summary tbody tr:first-child { color: var(--accent); }
+    .note, details p { color: var(--muted); }
+    .criteria { padding-left: 1.4rem; }
+    .criteria li { margin: .8rem 0; padding-left: .25rem; max-width: 78ch; }
+    li::marker { color: var(--accent); }
+    details { margin: 1.15rem 0; padding-block: 1rem; border-block-start: 1px solid var(--line); }
+    summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    details .table-wrap { margin-top: 1rem; }
+    .sites { columns: 2; column-gap: 2rem; padding-left: 1.8rem; }
+    .sites li { break-inside: avoid; padding-block: .3rem; }
+    li small { display: inline-block; color: var(--muted); }
+    @media (max-width: 37rem) {
+      .sites { columns: 1; } th, td { padding: .45rem .28rem; }
+      table { font-size: .85rem; } .detail th, .detail td { font-size: .94em; }
+      .detail td small { font-size: .78em; }
+    }
+    @media print { :root { color-scheme: light; --bg: white; --panel: white; --line: #cbd2cc; --ink: black; --muted: #334238; --accent: #163b20; } thead { background: #e6eee7; } main { padding-top: 1.5rem; } }
+  </style>
+</head>
+<body>
+<header><div>
+  <a class="brand" href="/" aria-label="Sigil, página inicial"><img src="/assets/sigil-icon.png" width="36" height="36" alt=""><span>sigil<b>.</b></span></a>
+  <a href="/#memoria">Voltar ao site do Sigil</a>
+</div></header>
+<main>
+  <p class="meta">Teste do projeto Sigil · <time datetime="2026-12-04">4 de dezembro de 2026</time></p>
+  <h1>Consumo de RAM com 4 e 20 abas</h1>
+  <p class="intro">Medimos o Sigil 0.8.11 e outros três navegadores no mesmo computador. Com 20 páginas de leitura abertas, o Sigil usou em média <strong>551,8 MiB</strong> de memória física privada.</p>
+
+  <section aria-labelledby="resultados">
+    <h2 id="resultados">Resultados por navegador</h2>
+    <div class="table-wrap summary" role="region" aria-labelledby="resultados" tabindex="0">
+<table><thead><tr><th scope="col">Navegador</th><th scope="col">Rodadas</th><th scope="col">4 abas</th><th scope="col">20 abas</th></tr></thead><tbody>
+<tr><th scope="row">Sigil<small> 0.8.11</small></th><td>3</td><td>284,3 MiB</td><td>551,8 MiB</td></tr>
+<tr><th scope="row">Google Chrome<small> 158.0.8127.108</small></th><td>3</td><td>314,2 MiB</td><td>908,0 MiB</td></tr>
+<tr><th scope="row">Microsoft Edge<small> 158.0.4370.45</small></th><td>3</td><td>304,1 MiB</td><td>920,6 MiB</td></tr>
+<tr><th scope="row">Mozilla Firefox<small> 161.0.1</small></th><td>3</td><td>526,8 MiB</td><td>1.024,0 MiB</td></tr>
+</tbody></table>
+    </div>
+    <p class="note">Cada valor é a média das medianas de três rodadas. Um MiB corresponde a 1.048.576 bytes.</p>
+  </section>
+
+  <section aria-labelledby="criterios">
+    <h2 id="criterios">Critérios de avaliação</h2>
+    <ol class="criteria">
+      <li><strong>Mesma carga.</strong> Cada navegador abriu as mesmas páginas da Wikipédia, MDN, W3C e Python.org, na mesma ordem. Usamos uma janela privada, uma sessão e um perfil novo a cada rodada. Abrimos quatro abas e depois acrescentamos 16.</li>
+      <li><strong>Carregamento confirmado.</strong> Conferimos a quantidade de abas e, em cada uma, o endereço final, o título, a presença de um cabeçalho principal e de conteúdo no corpo da página, além do estado de carregamento completo do documento. Uma tentativa do Edge confirmou apenas 17 das 20 abas. Descartamos essa tentativa e repetimos a rodada com um perfil novo.</li>
+      <li><strong>Memória medida.</strong> O contador <i>Working Set – Private</i> do Windows informa a RAM física privada residente. Somamos o processo principal e seus descendentes. A memória compartilhada e a memória dedicada da placa de vídeo ficam fora dessa medida.</li>
+      <li><strong>Amostragem.</strong> Esperamos oito segundos após confirmar as abas de cada etapa e fizemos sete leituras. Ordenamos as leituras e usamos a quarta, a mediana. Calculamos a média dessas medianas nas três rodadas. Foram <strong>168 leituras válidas</strong> (4 navegadores × 3 rodadas × 2 etapas × 7 leituras).</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="diferenca">
+    <h2 id="diferenca">Diferença de consumo do Sigil</h2>
+    <div class="table-wrap" role="region" aria-labelledby="diferenca" tabindex="0">
+<table><thead><tr><th scope="col">Comparação</th><th scope="col">4 abas</th><th scope="col">20 abas</th></tr></thead><tbody>
+<tr><th scope="row">Sigil em relação ao Google Chrome</th><td>9,5% menos</td><td>39,2% menos</td></tr>
+<tr><th scope="row">Sigil em relação ao Microsoft Edge</th><td>6,5% menos</td><td>40,1% menos</td></tr>
+<tr><th scope="row">Sigil em relação ao Mozilla Firefox</th><td>46,0% menos</td><td>46,1% menos</td></tr>
+</tbody></table>
+    </div>
+    <p class="note">Para cada quantidade de abas, calculamos a redução percentual com as médias antes do arredondamento, pela fórmula (memória do outro navegador − memória do Sigil) ÷ memória do outro navegador × 100.</p>
+  </section>
+
+  <section aria-labelledby="ambiente">
+    <h2 id="ambiente">Ambiente e alcance do teste</h2>
+    <p>Usamos um PC com Windows 11 Pro (compilação 10.0.26300), processador Intel Core i5-12400F de 12ª geração e 15,8 GiB de RAM utilizável. A memória disponível variou de 0,67 a 3,14 GiB entre as etapas. O Windows pode reduzir a memória residente de um processo quando há menos RAM disponível.</p>
+    <p>Carregamos o conteúdo do arquivo <code>app.asar</code> do Sigil portátil oficial em um inicializador de teste no Electron 45.6.1. O bloqueador interno ficou ativo e a busca de atualizações ficou desligada. Chrome, Edge e Firefox rodaram com interface gráfica e automação em janelas privadas.</p>
+    <p>Estas medições cobrem páginas de leitura e documentação. Vídeo, chamadas e aplicativos com login podem ter outro consumo. O teste avaliou somente o uso de RAM.</p>
+  </section>
+
+  <section aria-labelledby="rodadas">
+    <h2 id="rodadas">Dados das rodadas</h2>
+    <details>
+      <summary>Ver as leituras por navegador e rodada</summary>
+      <p>Os valores estão em MiB. Em cada célula, a primeira linha mostra a mediana e a segunda indica a menor e a maior leitura daquela rodada.</p>
+      <div class="table-wrap detail" role="region" aria-label="Consumo por rodada em MiB" tabindex="0">
+<table><thead><tr><th scope="col">Navegador</th><th scope="col">Rodada</th><th scope="col">4 abas, MiB</th><th scope="col">20 abas, MiB</th></tr></thead><tbody>
+<tr><th scope="row">Sigil</th><td>1</td><td>276,7<small>276,7–277,3</small></td><td>576,5<small>576,4–612,7</small></td></tr>
+<tr><th scope="row">Sigil</th><td>2</td><td>273,0<small>273,0–273,6</small></td><td>567,3<small>567,2–598,2</small></td></tr>
+<tr><th scope="row">Sigil</th><td>3</td><td>303,1<small>302,1–304,6</small></td><td>511,7<small>511,7–517,4</small></td></tr>
+<tr><th scope="row">Google Chrome</th><td>1</td><td>317,8<small>317,5–317,8</small></td><td>915,5<small>888,8–922,5</small></td></tr>
+<tr><th scope="row">Google Chrome</th><td>2</td><td>317,1<small>309,0–317,4</small></td><td>906,3<small>906,3–907,9</small></td></tr>
+<tr><th scope="row">Google Chrome</th><td>3</td><td>307,6<small>302,1–310,8</small></td><td>902,2<small>860,7–909,4</small></td></tr>
+<tr><th scope="row">Microsoft Edge</th><td>1</td><td>299,3<small>299,2–351,9</small></td><td>935,7<small>920,7–936,5</small></td></tr>
+<tr><th scope="row">Microsoft Edge</th><td>2</td><td>301,9<small>301,8–344,5</small></td><td>919,3<small>912,6–921,8</small></td></tr>
+<tr><th scope="row">Microsoft Edge</th><td>3</td><td>311,3<small>311,3–354,3</small></td><td>906,8<small>904,8–913,4</small></td></tr>
+<tr><th scope="row">Mozilla Firefox</th><td>1</td><td>535,3<small>529,3–566,6</small></td><td>1.036,8<small>1.027,8–1.041,3</small></td></tr>
+<tr><th scope="row">Mozilla Firefox</th><td>2</td><td>533,9<small>512,6–547,3</small></td><td>1.008,9<small>1.001,5–1.017,3</small></td></tr>
+<tr><th scope="row">Mozilla Firefox</th><td>3</td><td>511,3<small>509,8–519,9</small></td><td>1.026,4<small>1.022,8–1.039,9</small></td></tr>
+</tbody></table>
+      </div>
+    </details>
+    <details>
+      <summary>Ver as 20 páginas na ordem do teste</summary>
+      <ol class="sites"><li><a href="https://en.wikipedia.org/wiki/Web_browser">Web browser</a> <small>(wikipedia.org)</small></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a> <small>(developer.mozilla.org)</small></li>
+<li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2 Overview</a> <small>(w3.org)</small></li>
+<li><a href="https://www.python.org/about/">About Python</a> <small>(python.org)</small></li>
+<li><a href="https://en.wikipedia.org/wiki/World_Wide_Web">World Wide Web</a> <small>(wikipedia.org)</small></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a> <small>(developer.mozilla.org)</small></li>
+<li><a href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">Introduction to Web Accessibility</a> <small>(w3.org)</small></li>
+<li><a href="https://www.python.org/about/apps/">Applications for Python</a> <small>(python.org)</small></li>
+<li><a href="https://en.wikipedia.org/wiki/HTML">HTML</a> <small>(wikipedia.org)</small></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a> <small>(developer.mozilla.org)</small></li>
+<li><a href="https://www.w3.org/WAI/tips/designing/">Designing for Web Accessibility</a> <small>(w3.org)</small></li>
+<li><a href="https://www.python.org/about/gettingstarted/">Python For Beginners</a> <small>(python.org)</small></li>
+<li><a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol">HTTP</a> <small>(wikipedia.org)</small></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP">HTTP</a> <small>(developer.mozilla.org)</small></li>
+<li><a href="https://www.w3.org/WAI/tips/developing/">Developing for Web Accessibility</a> <small>(w3.org)</small></li>
+<li><a href="https://www.python.org/about/success/">Python Success Stories</a> <small>(python.org)</small></li>
+<li><a href="https://en.wikipedia.org/wiki/Domain_Name_System">Domain Name System</a> <small>(wikipedia.org)</small></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG">SVG</a> <small>(developer.mozilla.org)</small></li>
+<li><a href="https://www.w3.org/WAI/tips/writing/">Writing for Web Accessibility</a> <small>(w3.org)</small></li>
+<li><a href="https://www.python.org/community/">Our Community</a> <small>(python.org)</small></li></ol>
+    </details>
+  </section>
+</main>
+</body>
+</html>

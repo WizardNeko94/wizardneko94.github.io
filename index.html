@@ -25,6 +25,7 @@
   <link rel="apple-touch-icon" href="/assets/sigil-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/styles.f43ba31f6c84.css">
+  <link rel="stylesheet" href="/assets/memoria-0811.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://wizardneko94.github.io/#windows","name":"Sigil para Windows","alternateName":"Sigil Browser","applicationCategory":"BrowserApplication","operatingSystem":"Windows x64","softwareVersion":"0.8.11","inLanguage":"pt-BR","url":"https://wizardneko94.github.io/#downloads","image":"https://wizardneko94.github.io/assets/sigil-cat.png","downloadUrl":"https://github.com/WizardNeko94/sigil-releases/releases/download/v0.8.11/Sigil-0.8.11-instalador-x64.exe","description":"Navegador Windows com visual compacto, páginas independentes para inicialização e novas abas, configurações protegidas com busca, sessões em memória e receptor de espelhamento integrado.","author":{"@type":"Person","name":"WizardNeko94","url":"https://github.com/WizardNeko94"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"dateModified":"2026-12-04"},{"@type":"SoftwareApplication","@id":"https://wizardneko94.github.io/#android","name":"Sigil para Android — experimental","applicationCategory":"BrowserApplication","operatingSystem":"Android 10 ou superior, ARM64","softwareVersion":"0.5.7-dev","inLanguage":"pt-BR","url":"https://wizardneko94.github.io/#android","image":"https://wizardneko94.github.io/assets/sigil-cat.png","downloadUrl":"https://github.com/WizardNeko94/sigil-releases/releases/download/android-v0.5.7-dev/Sigil-Android-0.5.7-dev-unificado-arm64.apk","description":"Navegador Android com zoom por aba, menus flutuantes, duas abas lado a lado ou uma acima da outra e espelhamento para o Sigil Windows.","author":{"@type":"Person","name":"WizardNeko94","url":"https://github.com/WizardNeko94"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"dateModified":"2026-12-04"}]}
   </script>
@@ -40,6 +41,7 @@
       </a>
       <nav aria-label="Navegação principal">
         <a href="#recursos">Recursos</a>
+        <a href="#memoria">Consumo de RAM</a>
         <a href="#downloads">Downloads</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
@@ -106,6 +108,35 @@
           <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 4-5 7.8-8 9-3-1.2-8-5-8-9V6Z"/><path d="M8.5 12h7M12 8.5v7"/></svg></div>
           <div><h3>Privacidade com escolhas claras.</h3><p>Configure seu serviço de DNS seguro e conte com o bloqueador interno de anúncios e rastreadores, ativado por padrão. As sessões de navegação ficam em memória durante o uso.</p></div>
         </article>
+      </div>
+    </section>
+
+    <section class="memory-section section container" id="memoria" aria-labelledby="memory-title">
+      <div class="memory-intro">
+        <p class="eyebrow">TESTE DO PROJETO SIGIL · WINDOWS</p>
+        <h2 id="memory-title">Consumo de RAM</h2>
+        <p>Com 20 abas de leitura abertas, o Sigil 0.8.11 usou em média <strong>552 MiB</strong> de memória privada. Neste teste, isso correspondeu a 39% menos que o Chrome, 40% menos que o Edge e 46% menos que o Firefox.</p>
+        <p class="memory-date"><time datetime="2026-12-04">4 de dezembro de 2026</time> · Windows 11 Pro</p>
+      </div>
+      <div class="memory-results">
+        <table aria-label="Consumo médio de memória física privada, em MiB">
+          <thead><tr><th scope="col">Navegador</th><th scope="col">4 abas</th><th scope="col">20 abas</th></tr></thead>
+          <tbody>
+            <tr class="memory-sigil"><th scope="row">Sigil 0.8.11</th><td>284 MiB</td><td>552 MiB</td></tr>
+            <tr><th scope="row">Google Chrome 158</th><td>314 MiB</td><td>908 MiB</td></tr>
+            <tr><th scope="row">Microsoft Edge 158</th><td>304 MiB</td><td>921 MiB</td></tr>
+            <tr><th scope="row">Mozilla Firefox 161</th><td>527 MiB</td><td>1.024 MiB</td></tr>
+          </tbody>
+        </table>
+        <h3 id="criterios">Critérios de avaliação</h3>
+        <ul>
+          <li><strong>Condições.</strong> Cada navegador abriu as mesmas páginas de Wikipédia, MDN, W3C e Python.org, na mesma ordem, no mesmo PC e em uma janela privada com perfil novo.</li>
+          <li><strong>Carregamento.</strong> Conferimos o endereço, o título e o conteúdo de cada aba. Após confirmar as 4 ou 20 páginas, aguardamos oito segundos antes de medir.</li>
+          <li><strong>Memória.</strong> Somamos a RAM física privada dos processos do navegador. Memória compartilhada e memória dedicada de vídeo ficam fora dessa contagem.</li>
+          <li><strong>Cálculo.</strong> Em cada etapa, usamos o valor central de sete leituras. A tabela mostra a média desse valor em três rodadas válidas por navegador.</li>
+        </ul>
+        <p class="memory-caveat">O Sigil foi medido com o código do portátil oficial em um inicializador de teste, com o bloqueador ativo e o atualizador desligado. Vídeos, chamadas e aplicativos com login podem consumir outra quantidade de memória.</p>
+        <a class="text-link" href="/testes/memoria-0.8.11/">Ver as páginas testadas e os resultados por rodada</a>
       </div>
     </section>
 
