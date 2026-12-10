@@ -1,0 +1,44 @@
+.dev-project {
+  margin-bottom: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.dev-project > .eyebrow {
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.portal-project {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface-soft);
+}
+
+.portal-icon {
+  width: 76px;
+  height: auto;
+  border-radius: 18px;
+}
+
+.portal-copy h3 { font-size: 1.65rem; }
+.portal-copy p { margin-top: .45rem; color: var(--muted); }
+.portal-download { text-align: center; }
+.portal-download svg { width: 20px; height: 20px; }
+
+@media (max-width: 900px) {
+  .portal-project { grid-template-columns: auto minmax(0, 1fr); }
+  .portal-download { grid-column: 2; justify-self: start; }
+}
+
+@media (max-width: 600px) {
+  .portal-project { gap: .75rem 1rem; }
+  .portal-copy { display: contents; }
+  .portal-copy p, .portal-download { grid-column: 1 / -1; }
+  .portal-copy p { margin: 0; }
+  .portal-icon { width: 52px; border-radius: 12px; }
+  .portal-download { width: 100%; margin-top: .5rem; }
+}
