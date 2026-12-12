@@ -1,0 +1,5 @@
+.gpo-project{margin-top:1.25rem;scroll-margin-top:2rem}
+.gpo-icon{width:76px;height:76px;display:grid;place-items:center;border:1px solid #34483a;border-radius:18px;background:#19261a;color:var(--lime)}
+.gpo-icon svg{width:43px;height:43px;stroke-width:2}
+.portal-copy .gpo-access{font-size:.875rem;color:var(--lime);margin-top:.6rem}
+@media(max-width:600px){.gpo-icon{width:52px;height:52px;border-radius:12px}.gpo-icon svg{width:32px;height:32px}.portal-copy .gpo-access{grid-column:1/-1;margin:0}.gpo-project .portal-download{margin-top:0}}
