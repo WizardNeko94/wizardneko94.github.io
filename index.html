@@ -86,9 +86,33 @@
   <script src="/main.js" defer></script>
   <!-- Espaço Memória: estilo isolado do novo cartão -->
   <style id="espaco-memoria-card-style">
-    #espaco-memoria .memoria-download::before,#espaco-memoria .memoria-download::after{content:none;display:none}
-    #espaco-memoria .memoria-icon{color:#99d9eb;background:linear-gradient(145deg,#113b4d,#0b2637);border-color:#86cce33d}
+    #espaco-memoria{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;column-gap:24px;scroll-margin-top:30px}
+    #espaco-memoria .memoria-icon{grid-column:1;grid-row:1 / span 2;color:#99d9eb;background:linear-gradient(145deg,#113b4d,#0b2637);border-color:#86cce33d}
     #espaco-memoria .memoria-icon svg path,#espaco-memoria .memoria-icon svg circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    #espaco-memoria .portal-copy{grid-column:2;min-width:0}
+    #espaco-memoria .memoria-download-form{grid-column:2;display:grid;gap:17px;width:100%;margin:20px 0 0}
+    #espaco-memoria .memoria-password-field{display:grid;gap:8px;width:min(100%,460px)}
+    #espaco-memoria .memoria-password-field label{font-size:15px;font-weight:650;color:#e5efdf}
+    #espaco-memoria .memoria-password-field input{display:block;width:100%;min-height:49px;padding:12px 15px;border:1px solid #8baa7b80;border-radius:9px;background:#0b1b10;color:#f2f8ee;font-family:inherit;font-size:16px;line-height:1.4;box-shadow:inset 0 2px 5px #0003}
+    #espaco-memoria .memoria-password-field input::placeholder{color:#9eb397;opacity:1}
+    #espaco-memoria .memoria-password-field input:focus-visible,#espaco-memoria .memoria-download:focus-visible{outline:3px solid var(--lime,#c5ec82);outline-offset:4px}
+    #espaco-memoria .memoria-role-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+    #espaco-memoria .memoria-download{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;white-space:normal;padding:12px 10px;text-align:center;font-size:16px;line-height:1.4;cursor:pointer}
+    #espaco-memoria .memoria-download::before,#espaco-memoria .memoria-download::after{content:none;display:none}
+    #espaco-memoria .memoria-role-note{margin:8px 2px 0;color:#aabd9e;font-size:14px;line-height:1.5;text-align:center}
+    #espaco-memoria .memoria-status{margin:0;padding:13px 15px;border:1px solid #dbbd7470;border-radius:9px;background:#332b17;color:#f8e2ac;font-size:16px;line-height:1.6}
+    #espaco-memoria .memoria-status[hidden]{display:none}
+    @media(max-width:760px){
+      #espaco-memoria{grid-template-columns:56px minmax(0,1fr);column-gap:16px}
+      #espaco-memoria .memoria-icon{grid-row:1;width:56px;height:56px}
+      #espaco-memoria .memoria-download-form{grid-column:1 / -1;margin-top:18px}
+      #espaco-memoria .memoria-password-field{width:100%}
+    }
+    @media(max-width:560px){
+      #espaco-memoria .memoria-role-buttons{grid-template-columns:1fr;gap:15px}
+      #espaco-memoria .memoria-download{min-height:52px}
+      #espaco-memoria .memoria-role-note{margin-top:5px}
+    }
   </style>
 </head>
 <body>
@@ -280,11 +304,40 @@
         <div class="gpo-icon memoria-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 11h32v24H8zM17 41h14M24 35v6"/><circle cx="19" cy="23" r="5"/><circle cx="31" cy="22" r="3"/></svg></div>
         <div class="portal-copy">
           <h3 id="espaco-memoria-title">Espaço Memória — Nave Engenhão</h3>
-          <p>Teste a captura de fotos e vídeos e o acervo na rede local. Três pacotes organizam os cinco computadores: Servidor no PC 4, Acesso nos PCs 1, 2 e 3 e Exibição de fotos em bolhas no PC 5.</p>
-          <p class="gpo-access">Versão 1.11.0 para testes internos. Downloads protegidos por senha; o uso público depende da validação institucional.</p>
+          <p>Teste a captura de fotos e vídeos e o acervo na rede local. Prepare primeiro o Servidor no PC 4; depois, os postos de Acesso nos PCs 1, 2 e 3 e a Exibição de fotos em bolhas no PC 5.</p>
+          <p class="gpo-access">Versão 1.12.0 para testes internos. O uso público depende da validação institucional.</p>
+          <p id="memoria-download-instructions">Digite a senha fornecida pela equipe e escolha o pacote abaixo. O ZIP será baixado diretamente, sem sair desta página.</p>
         </div>
-        <a class="button button-secondary portal-download memoria-download" href="https://espaco-memoria-engenhao.cachorraobrz.chatgpt.site/">Acessar downloads</a>
+        <form class="memoria-download-form" id="memoria-download-form" action="https://espaco-memoria-engenhao.cachorraobrz.chatgpt.site/download" method="post" accept-charset="UTF-8">
+          <div class="memoria-password-field">
+            <label for="memoria-download-password">Senha de acesso aos downloads</label>
+            <input id="memoria-download-password" type="password" name="password" autocomplete="current-password" placeholder="Digite a senha fornecida pela equipe" minlength="1" maxlength="128" required aria-describedby="memoria-download-instructions">
+          </div>
+          <p class="memoria-status" id="memoria-download-status" role="status" aria-live="polite" hidden></p>
+          <div class="memoria-role-buttons">
+            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="servidor">Servidor PC 4</button><p class="memoria-role-note">Acervo, administração e vídeos.</p></div>
+            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="acesso">Acesso PCs 1, 2 e 3</button><p class="memoria-role-note">Câmera, revisão e envio.</p></div>
+            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="exibicao">Exibição PC 5</button><p class="memoria-role-note">Fotos em bolhas na tela.</p></div>
+          </div>
+        </form>
       </article>
+      <script id="espaco-memoria-download-feedback">
+      (() => {
+        'use strict';
+        const states = new URLSearchParams(window.location.search).getAll('memoria');
+        const messages = Object.freeze({
+          'senha-invalida': 'Senha incorreta. Confira a senha fornecida pela equipe e tente novamente.',
+          limite: 'O limite de tentativas foi atingido. Aguarde 15 minutos antes de tentar novamente.',
+          indisponivel: 'Os downloads estão temporariamente indisponíveis. Aguarde e tente novamente ou procure a equipe.'
+        });
+        if (states.length !== 1 || !Object.hasOwn(messages, states[0])) return;
+        const notice = document.getElementById('memoria-download-status');
+        if (!notice) return;
+        notice.textContent = messages[states[0]];
+        notice.hidden = false;
+        requestAnimationFrame(() => document.getElementById('espaco-memoria')?.scrollIntoView({ block: 'start' }));
+      })();
+      </script>
     </section>
   </main>
   <footer class="site-footer container"><a class="brand footer-brand" href="#inicio" aria-label="Sigil — voltar ao início"><img src="/assets/sigil-icon.png" width="40" height="40" alt=""><span>sigil<span class="brand-period">.</span></span></a><p>Navegador Sigil por WizardNeko94</p><a href="https://github.com/WizardNeko94/sigil-releases/releases/latest">Versão estável no GitHub</a></footer>
