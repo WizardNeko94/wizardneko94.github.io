@@ -84,6 +84,12 @@
   {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://wizardneko94.github.io/#windows","name":"Sigil para Windows","alternateName":"Sigil Browser","applicationCategory":"BrowserApplication","operatingSystem":"Windows x64","softwareVersion":"0.8.23","inLanguage":"pt-BR","url":"https://wizardneko94.github.io/#downloads","image":"https://wizardneko94.github.io/assets/sigil-cat.png","downloadUrl":"https://github.com/WizardNeko94/sigil-releases/releases/download/windows-v0.8.23/Sigil-0.8.23-instalador-x64.exe","description":"Navegador para Windows com sessões privadas que você pode renomear e mover entre janelas, tela dividida, configurações protegidas por senha e espelhamento do celular.","author":{"@type":"Person","name":"WizardNeko94","url":"https://github.com/WizardNeko94"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"dateModified":"2026-12-22"},{"@type":"SoftwareApplication","@id":"https://wizardneko94.github.io/#android","name":"Sigil para Android — experimental","applicationCategory":"BrowserApplication","operatingSystem":"Android 10 ou superior, ARM64","softwareVersion":"0.5.10-dev","inLanguage":"pt-BR","url":"https://wizardneko94.github.io/#android","image":"https://wizardneko94.github.io/assets/sigil-cat.png","downloadUrl":"https://github.com/WizardNeko94/sigil-releases/releases/download/android-v0.5.10-dev/Sigil-Android-0.5.10-dev-unificado-arm64.apk","description":"Navegador Android com zoom por aba, menus flutuantes, duas abas lado a lado ou uma acima da outra e espelhamento para o Sigil Windows.","author":{"@type":"Person","name":"WizardNeko94","url":"https://github.com/WizardNeko94"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"dateModified":"2026-12-10"}]}
   </script>
   <script src="/main.js" defer></script>
+  <!-- Espaço Memória: estilo isolado do novo cartão -->
+  <style id="espaco-memoria-card-style">
+    #espaco-memoria .memoria-download::before,#espaco-memoria .memoria-download::after{content:none;display:none}
+    #espaco-memoria .memoria-icon{color:#99d9eb;background:linear-gradient(145deg,#113b4d,#0b2637);border-color:#86cce33d}
+    #espaco-memoria .memoria-icon svg path,#espaco-memoria .memoria-icon svg circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -268,6 +274,16 @@
           <p class="gpo-access">Download protegido por senha.</p>
         </div>
         <a class="button button-secondary portal-download" href="https://painel-gpo-acesso.cachorraobrz.chatgpt.site/">Baixar Painel GPO</a>
+      </article>
+      <!-- Espaço Memória: distribuição reservada à equipe -->
+      <article class="portal-project gpo-project memoria-project" id="espaco-memoria" aria-labelledby="espaco-memoria-title">
+        <div class="gpo-icon memoria-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 11h32v24H8zM17 41h14M24 35v6"/><circle cx="19" cy="23" r="5"/><circle cx="31" cy="22" r="3"/></svg></div>
+        <div class="portal-copy">
+          <h3 id="espaco-memoria-title">Espaço Memória — Nave Engenhão</h3>
+          <p>Teste a captura de fotos e vídeos e o acervo na rede local. Três pacotes organizam os cinco computadores: Servidor no PC 4, Acesso nos PCs 1, 2 e 3 e Exibição de fotos em bolhas no PC 5.</p>
+          <p class="gpo-access">Versão 1.11.0 para testes internos. Downloads protegidos por senha; o uso público depende da validação institucional.</p>
+        </div>
+        <a class="button button-secondary portal-download memoria-download" href="https://espaco-memoria-engenhao.cachorraobrz.chatgpt.site/">Acessar downloads</a>
       </article>
     </section>
   </main>
