@@ -310,18 +310,18 @@
           <h3 id="espaco-memoria-title">Espaço Memória</h3>
           <p>Teste a captura de fotos e vídeos e o acervo na rede local. Prepare primeiro o Servidor no PC 4; depois, os postos de Acesso nos PCs 1, 2 e 3 e a Exibição de fotos em bolhas no PC 5.</p>
           <p class="gpo-access">Versão 1.14.0 para testes internos. O uso público depende da validação institucional.</p>
-          <p id="memoria-download-instructions">Digite a senha da equipe e escolha o computador. Cada botão baixa um instalador .exe exclusivo da função, sem extração manual de arquivos.</p>
+          <p id="memoria-download-instructions"><strong>Downloads temporariamente suspensos.</strong> Estamos verificando um alerta de segurança informado durante o download do instalador. Aguarde a conclusão da análise antes de instalar.</p>
         </div>
         <form class="memoria-download-form" id="memoria-download-form" action="https://espaco-memoria-engenhao.cachorraobrz.chatgpt.site/download" method="post" accept-charset="UTF-8">
           <div class="memoria-password-field">
             <label for="memoria-download-password">Senha de acesso aos downloads</label>
-            <input id="memoria-download-password" type="password" name="password" autocomplete="current-password" placeholder="Digite a senha fornecida pela equipe" minlength="1" maxlength="128" required aria-describedby="memoria-download-instructions">
+            <input disabled id="memoria-download-password" type="password" name="password" autocomplete="current-password" placeholder="Digite a senha fornecida pela equipe" minlength="1" maxlength="128" required aria-describedby="memoria-download-instructions">
           </div>
           <p class="memoria-status" id="memoria-download-status" role="status" aria-live="polite" hidden></p>
           <div class="memoria-role-buttons">
-            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="servidor">Servidor PC 4</button><p class="memoria-role-note">Acervo, administração e vídeos.</p></div>
-            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="acesso">Acesso PCs 1, 2 e 3</button><p class="memoria-role-note">Câmera, revisão e envio.</p></div>
-            <div><button class="button button-secondary memoria-download" type="submit" name="package" value="exibicao">Exibição PC 5</button><p class="memoria-role-note">Fotos em bolhas na tela.</p></div>
+            <div><button disabled aria-disabled="true" class="button button-secondary memoria-download" type="submit" name="package" value="servidor">Servidor PC 4</button><p class="memoria-role-note">Acervo, administração e vídeos.</p></div>
+            <div><button disabled aria-disabled="true" class="button button-secondary memoria-download" type="submit" name="package" value="acesso">Acesso PCs 1, 2 e 3</button><p class="memoria-role-note">Câmera, revisão e envio.</p></div>
+            <div><button disabled aria-disabled="true" class="button button-secondary memoria-download" type="submit" name="package" value="exibicao">Exibição PC 5</button><p class="memoria-role-note">Fotos em bolhas na tela.</p></div>
           </div>
         </form>
       </article>
